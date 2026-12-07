@@ -1,7 +1,7 @@
 """Тесты на примерах конфигураций из разных предметных областей."""
 
 import unittest
-import xml.etree.ElementTree as ET
+import xml.etree.ElementTree as etree
 from pathlib import Path
 
 from cfgtool import translate
@@ -12,7 +12,7 @@ EXAMPLES = Path(__file__).resolve().parent.parent / "examples"
 def load(name):
     """Транслирует пример и возвращает корень XML-дерева."""
     text = (EXAMPLES / name).read_text(encoding="utf-8")
-    return ET.fromstring(translate(text).encode("utf-8"))
+    return etree.fromstring(translate(text).encode("utf-8"))
 
 
 def entry(parent, name):

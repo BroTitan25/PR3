@@ -1,7 +1,7 @@
 """Тесты вывода в XML."""
 
 import unittest
-import xml.etree.ElementTree as ET
+import xml.etree.ElementTree as etree
 
 from cfgtool.xml_writer import to_element, to_xml_text
 
@@ -40,7 +40,7 @@ class DocumentTests(unittest.TestCase):
         """Документ начинается с XML-объявления и корня config."""
         text = to_xml_text([])
         self.assertTrue(text.startswith('<?xml version="1.0"'))
-        self.assertEqual(ET.fromstring(text.encode()).tag, "config")
+        self.assertEqual(etree.fromstring(text.encode()).tag, "config")
 
     def test_exact_output(self):
         """Точный вид документа."""
@@ -58,7 +58,7 @@ class DocumentTests(unittest.TestCase):
 
     def test_several_top_level_values(self):
         """Каждое значение верхнего уровня - отдельный потомок корня."""
-        root = ET.fromstring(to_xml_text([1, [2]]).encode())
+        root = etree.fromstring(to_xml_text([1, [2]]).encode())
         self.assertEqual([child.tag for child in root], ["number", "array"])
 
 
